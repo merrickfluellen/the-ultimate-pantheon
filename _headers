@@ -1,0 +1,32 @@
+/assets/bg/*
+  Cache-Control: public, max-age=604800
+/assets/ch/*
+  Cache-Control: public, max-age=604800
+/assets/models/*
+  Cache-Control: public, max-age=604800
+/assets/scene/*
+  Cache-Control: public, max-age=604800
+/assets/film/films.json
+  Cache-Control: no-cache
+/assets/film/d0/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d1/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d2/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d3/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d4/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d5/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d6/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/d7/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/quake/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/water/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/film/hd/*
+  Cache-Control: public, max-age=31536000, immutable
