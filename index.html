@@ -198,7 +198,7 @@ body[data-dom="7"] .dcard .dacc{background:repeating-linear-gradient(100deg,#7b6
 .srcs a:hover{color:var(--ink);border-color:var(--acc)}
 #end{background:#000;padding:0 var(--gut) 24px}
 .cardp{min-height:100vh;display:grid;place-items:center;align-content:center;gap:16px;padding:10vh 0 6vh;text-align:center}
-.cardp img{display:block;width:auto;height:auto;max-width:min(560px,92vw);max-height:80vh;border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.cardp img{display:block;width:min(560px,92vw,calc(80vh*1041/1511));height:auto;aspect-ratio:1041/1511;border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
 .cardp figcaption{font-size:12.5px;color:var(--mute);max-width:36em}
 #end .rule{height:1px;background:var(--line);margin:6vh 0 26px;position:relative}
 #end .rule::after{content:"";position:absolute;left:0;top:0;height:1px;width:35%;background:var(--acc)}
@@ -751,7 +751,8 @@ var film=(function(){
     if(L&&!ia&&ib){ ia=ib; ib=null; L={a:L.b,af:L.bf,op:L.op}; }
     if(L&&ib&&L.mix>=1){ ia=ib; ib=null; L={a:L.b,af:L.bf,op:L.op}; }   /* fully dissolved: draw one image, not two */
     var o=L&&ia?L.op:0;
-    ST.a=L&&L.a; ST.af=L&&L.af; ST.b=L&&L.b||null; ST.bf=L&&L.bf; ST.mix=L&&L.mix||0; ST.op=o; ST.exact=!!(L&&ia&&S[L.a]&&S[L.a].img[L.af]===ia)&&!!(!L.b||ib&&S[L.b]&&S[L.b].img[L.bf]===ib); ST.w=ia?ia.naturalWidth||ia.width:0; ST.nb=nB;
+    ST.a=L&&L.a; ST.af=L&&L.af; ST.b=L&&L.b||null; ST.bf=L&&L.bf; ST.mix=L&&L.mix||0; ST.op=o; ST.exact=!!(L&&ia&&S[L.a]&&S[L.a].img[L.af]===ia)&&!!(!L.b||ib&&S[L.b]&&S[L.b].img[L.bf]===ib); ST.w=ia?ia.naturalWidth||ia.width:0; ST.nb=nB; ST.pop=L?L.op:0;
+    if(onFirst&&(!L||!L.op||ST.exact)){ onFirst(); onFirst=null; }   /* the loading screen lifts once this view is ready, wherever a reload left the reader */
     if(Math.abs(o-op)>.002||(o===0)!==(op===0)){ op=o; cv.style.opacity=o.toFixed(3); }
     film.cover=o>.999;
     if(!o) return;
