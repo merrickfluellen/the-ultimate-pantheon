@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:1.5px solid var(--acc);outline-offset:3px;border-radius:4px}
 @media (pointer:fine){body.cur,body.cur a,body.cur button{cursor:none}}
 
-#film{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;opacity:0}
+#film{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;opacity:0;will-change:transform}
 .nogl body{background:radial-gradient(ellipse at 50% 40%,#1a1426,#05050a 70%)}
 .shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,10,.37),transparent 20%,transparent 62%,rgba(5,5,10,.66))}
 
@@ -524,11 +524,12 @@ function setSound(on){
 $('snd').addEventListener('click',function(){ setSound(!soundOn); });
 
 /* ── cursor ── */
-var mx=0,my=0,cmx=innerWidth/2,cmy=innerHeight/2,rx=cmx,ry=cmy;
+var mx=0,my=0,cmx=innerWidth/2,cmy=innerHeight/2,rx=cmx,ry=cmy,leanX=0,leanY=0,leanT=0,leanS='',FILMEL=$('film');
 var fineCursor=matchMedia('(pointer:fine)').matches&&!reduce;
 if(fineCursor){
   document.body.classList.add('cur');
   addEventListener('mousemove',function(e){ cmx=e.clientX; cmy=e.clientY; mx=e.clientX/innerWidth*2-1; my=e.clientY/innerHeight*2-1; $('cd').style.transform='translate('+cmx+'px,'+cmy+'px)'; document.body.classList.toggle('hov',!!e.target.closest('a,button,input')); });
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget){ mx=0; my=0; } });   /* the mouse leaving the window lets the picture settle back */
 }
 
 /* ── track ── */
@@ -790,7 +791,11 @@ function updateUI(s){
   if(ch!==curCh){ curCh=ch; $('cn').textContent=String(ch).padStart(2,'0'); tocA.forEach(function(a,i){ a.classList.toggle('on',i===ch-1); }); $('sidel').textContent=ch?String(ch).padStart(2,'0')+' '+CH_NAME[ch]:''; }
   $('sidei').style.top=(clamp((ch-1+(s.k==='end'?1:s.p))/12,0,1)*130)+'px';
   film.tick(s);
-  if(fineCursor){ rx+=(cmx-rx)*.18; ry+=(cmy-ry)*.18; $('cr').style.transform='translate('+rx+'px,'+ry+'px)'; }
+  if(fineCursor){ rx+=(cmx-rx)*.18; ry+=(cmy-ry)*.18; $('cr').style.transform='translate('+rx+'px,'+ry+'px)';
+    /* the mouse effect: like the old 3D camera, the film leans toward the mouse, eased over about a fifth of a second.
+       The canvas sits 6% oversize so its edges never show, and only the canvas moves (on the GPU): no frame is redrawn. */
+    var lnow=performance.now(), le=1-Math.exp(-Math.min(lnow-(leanT||lnow),100)/170); leanT=lnow; leanX+=(mx-leanX)*le; leanY+=(my-leanY)*le;
+    var ls='translate3d('+(leanX*2.6).toFixed(2)+'vw,'+(leanY*1.8).toFixed(2)+'vh,0) scale(1.06)'; if(ls!==leanS){ leanS=ls; FILMEL.style.transform=ls; } }
 }
 
 /* ── loader + gate ── */
